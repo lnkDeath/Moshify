@@ -164,6 +164,7 @@ a {
 .icon {
   width: 40px;
   height: 40px;
+  fill: #fff;
 }
 
 .icon--small {
@@ -232,11 +233,6 @@ a {
 
 .btn--accent:hover {
   background-color: #ec3000;
-}
-
-.btn--stretched {
-  padding-left: 6rem;
-  padding-right: 6rem;
 }
 
 .btn--block {
@@ -499,45 +495,36 @@ a {
   }
 }
 
-/* Callouts */
+/* Collapsibles */
 
-.callout {
-  padding: 4rem;
-  border-radius: 5px;
+.collapsible__header {
+  display: flex;
+  justify-content: space-between;
 }
 
-.callout--primary {
-  background: var(--color-primary);
-  color: #fff;
-}
-
-.callout__heading {
-  color: white;
+.collapsible__heading {
   margin-top: 0;
   font-size: 3rem;
 }
 
-.callout .btn {
-  justify-self: center;
-  align-self: center;
+.collapsible__chevron {
+  transform: rotate(-90deg);
+  transition: transform 0.3s;
 }
 
-.callout__content {
-  text-align: center;
+.collapsible__content {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: all 0.3s;
 }
 
-@media screen and (min-width: 768px) {
-  /* auto makes the button fit then leaves the remaining space for the content */
-  .callout .grid--1x2 {
-    grid-template-columns: 1fr auto;
-  }
+.collapsible--expanded .collapsible__chevron {
+  transform: rotate(0);
+}
 
-  .callout__content {
-    text-align: left;
-  }
-
-  .callout .btn {
-    justify-self: start;
-    margin: 0 2rem;
-  }
+.collapsible--expanded .collapsible__content {
+  max-height: 100vh;
+  overflow: visible;
+  opacity: 1;
 }
