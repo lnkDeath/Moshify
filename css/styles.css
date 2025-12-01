@@ -16,6 +16,11 @@
 }
 
 /* Typography */
+::selection {
+  background: var(--color-primary);
+  color: #fff;
+}
+
 html {
   /* 16 x 0.625 = 10px */
   font-size: 62.5%;
@@ -412,6 +417,7 @@ a {
 /* Media */
 .media {
   display: flex;
+  margin-bottom: 4rem;
 }
 
 .media_title {
@@ -751,7 +757,7 @@ a {
 
 @media screen and (min-width: 768px) {
   .block-showcase .grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 50% 50%;
   }
 
   .block-showcase__image {
